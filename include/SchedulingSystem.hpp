@@ -192,6 +192,7 @@ public:
   void simulateCpuCycle();
   void checkProcessPreemption();
   void updateProcessStatistics();
+  void dispatchCpuIfIdle();
   void runSimulation(bool verbose = false);
 };
 

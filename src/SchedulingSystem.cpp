@@ -487,6 +487,38 @@ string SchedulingSystem::processTableToString() const
 }
 
 /**
+ * @brief Dispatch a process to the CPU if it is currently idle.
+ *
+ * This function checks if the CPU is idle. If it is, it queries the
+ * scheduling policy to determine the next process to run and updates
+ * the CPU state and the process's start time.
+ */
+void SchedulingSystem::dispatchCpuIfIdle()
+{
+  // Check if the CPU is idle
+  if (isCpuIdle())
+  {
+    // Ask the scheduling policy for the next process to dispatch
+    Pid nextProcess = policy->dispatch();
+
+    // If no process is available to run, the CPU remains idle
+    if (nextProcess == IDLE)
+    {
+      return;
+    }
+
+    // Set the CPU to run the selected process
+    cpu = nextProcess;
+
+    // Update the process's start time if it has not started before
+    if (process[cpu].startTime == NOT_STARTED)
+    {
+      process[cpu].startTime = systemTime;
+    }
+  }
+}
+
+/**
  * @brief check new arrivals
  *
  * Check if a process (or multiple processes) arrive at the
