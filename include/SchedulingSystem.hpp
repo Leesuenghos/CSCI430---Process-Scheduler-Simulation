@@ -193,6 +193,7 @@ public:
   void checkProcessPreemption();
   void updateProcessStatistics();
   void dispatchCpuIfIdle();
+  void checkProcessFinished();
   void runSimulation(bool verbose = false);
 };
 

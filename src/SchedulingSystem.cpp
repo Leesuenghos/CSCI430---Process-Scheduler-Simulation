@@ -592,6 +592,26 @@ void SchedulingSystem::simulateCpuCycle()
   }
 }
 
+void SchedulingSystem::checkProcessFinished()
+{
+  // If the CPU is idle, there is nothing to do
+  if (cpu == IDLE)
+  {
+    return;
+  }
+
+  // Check if the current process has finished
+  if (process[cpu].usedTime < process[cpu].serviceTime)
+  {
+    return; // Process is not finished yet
+  }
+
+  // Process has finished, perform necessary tasks
+  process[cpu].endTime = systemTime; // Record the end time
+  process[cpu].done = true;          // Mark the process as done
+  cpu = IDLE;                        // Set the CPU to idle
+}
+
 /**
  * @brief process preemption
  *
