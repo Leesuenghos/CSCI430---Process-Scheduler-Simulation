@@ -158,6 +158,53 @@ Process* SchedulingSystem::getProcessTable() const
   return process;
 }
 
+// Add new accessor methods here
+
+/**
+ * @brief Get the current system time.
+ *
+ * @return int The current system time in the simulation.
+ */
+int SchedulingSystem::getSystemTime() const
+{
+  return systemTime;
+}
+
+/**
+ * @brief Get the number of processes in the process table.
+ *
+ * @return int The number of processes loaded into the simulation.
+ */
+int SchedulingSystem::getNumProcesses() const
+{
+  return numProcesses;
+}
+
+/**
+ * @brief Check if the CPU is currently idle.
+ *
+ * @return bool True if the CPU is idle, otherwise false.
+ */
+bool SchedulingSystem::isCpuIdle() const
+{
+  return (cpu == IDLE);
+}
+
+/**
+ * @brief Get the name of the process currently running on the CPU.
+ *
+ * @return std::string The name of the process running on the CPU,
+ *         or "IDLE" if the CPU is idle.
+ */
+std::string SchedulingSystem::getRunningProcessName() const
+{
+  if (cpu == IDLE)
+  {
+    return "IDLE";
+  }
+  return process[cpu].name;
+}
+
 /** @brief final results table
  *
  * Calculate the final results and format as a table.

@@ -164,6 +164,18 @@ public:
   string finalResultsTable() const;
   string finalSchedule() const;
 
+  /// @brief Get the current system time.
+  int getSystemTime() const;
+
+  /// @brief Get the number of processes in the process table.
+  int getNumProcesses() const;
+
+  /// @brief Check if the CPU is currently idle.
+  bool isCpuIdle() const;
+
+  /// @brief Get the name of the process currently running on the CPU.
+  std::string getRunningProcessName() const;
+
   // methods for loading or generating page reference streams
   // for the simulation
   void loadProcessTable(string simfilename);
