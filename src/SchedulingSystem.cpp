@@ -205,6 +205,27 @@ std::string SchedulingSystem::getRunningProcessName() const
   return process[cpu].name;
 }
 
+/**
+ * @brief Check if all processes in the process table are done.
+ *
+ * This method iterates through the process table to check the 'done' status
+ * of each process. If any process is not done, it returns false.
+ * If all processes are done, it returns true.
+ *
+ * @return bool True if all processes are done, false otherwise.
+ */
+bool SchedulingSystem::allProcessesDone() const
+{
+  for (Pid pid = 0; pid < numProcesses; pid++)
+  {
+    if (!process[pid].done)
+    {
+      return false; // At least one process is not done
+    }
+  }
+  return true; // All processes are done
+}
+
 /** @brief final results table
  *
  * Calculate the final results and format as a table.

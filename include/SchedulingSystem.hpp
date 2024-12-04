@@ -176,6 +176,10 @@ public:
   /// @brief Get the name of the process currently running on the CPU.
   std::string getRunningProcessName() const;
 
+  /// @brief Check if all processes in the process table are done.
+  /// @return bool True if all processes are done, false otherwise.
+  bool allProcessesDone() const;
+
   // methods for loading or generating page reference streams
   // for the simulation
   void loadProcessTable(string simfilename);
